@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Enrolla – Student Enrollment System</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Navigation -->
+  <header class="navbar">
+    <div class="container navbar__inner">
+      <a href="#" class="navbar__brand" onclick="showPage('home')">
+        <span class="brand-icon">🎓</span> Enrolla
+      </a>
+      <nav class="navbar__links">
+        <a href="#" onclick="showPage('home')" class="nav-link active" data-page="home">Home</a>
+        <a href="#" onclick="showPage('courses')" class="nav-link" data-page="courses">Courses</a>
+        <a href="#" onclick="showPage('enroll')" class="nav-link" data-page="enroll">Enroll</a>
+        <a href="#" onclick="showPage('dashboard')" class="nav-link" data-page="dashboard">Dashboard</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Home Page -->
+  <main id="page-home" class="page active">
+    <section class="hero">
+      <div class="container hero__content">
+        <h1 class="hero__title">Welcome to <span class="accent">Enrolla</span></h1>
+        <p class="hero__subtitle">
+          Streamline your course enrollment. Browse available classes, register
+          with ease, and manage your learning journey all in one place.
+        </p>
+        <div class="hero__actions">
+          <button class="btn btn--primary" onclick="showPage('courses')">Browse Courses</button>
+          <button class="btn btn--outline" onclick="showPage('enroll')">Enroll Now</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="features container">
+      <h2 class="section-title">Why Enrolla?</h2>
+      <div class="features__grid">
+        <div class="feature-card">
+          <div class="feature-card__icon">📚</div>
+          <h3>Wide Course Selection</h3>
+          <p>Explore a rich catalog of courses across multiple disciplines and skill levels.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-card__icon">⚡</div>
+          <h3>Instant Enrollment</h3>
+          <p>Register for courses in seconds with our simple, guided enrollment form.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-card__icon">📊</div>
+          <h3>Track Your Progress</h3>
+          <p>View all your enrollments from a clean dashboard and stay organised.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Courses Page -->
+  <main id="page-courses" class="page">
+    <div class="container page-header">
+      <h1>Available Courses</h1>
+      <p>Browse our current course offerings and click "Enroll" to register.</p>
+    </div>
+    <div class="container">
+      <div class="filter-bar">
+        <input
+          type="text"
+          id="course-search"
+          class="filter-input"
+          placeholder="Search courses…"
+          oninput="filterCourses()"
+        />
+        <select id="category-filter" class="filter-select" onchange="filterCourses()">
+          <option value="">All Categories</option>
+          <option value="Programming">Programming</option>
+          <option value="Design">Design</option>
+          <option value="Business">Business</option>
+          <option value="Science">Science</option>
+        </select>
+      </div>
+      <div id="courses-grid" class="courses-grid"></div>
+    </div>
+  </main>
+
+  <!-- Enroll Page -->
+  <main id="page-enroll" class="page">
+    <div class="container page-header">
+      <h1>Enroll in a Course</h1>
+      <p>Fill in the form below to register for a course.</p>
+    </div>
+    <div class="container form-container">
+      <form id="enrollment-form" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="firstName">First Name <span class="required">*</span></label>
+            <input type="text" id="firstName" placeholder="Jane" required />
+            <span class="error-msg" id="firstNameError"></span>
+          </div>
+          <div class="form-group">
+            <label for="lastName">Last Name <span class="required">*</span></label>
+            <input type="text" id="lastName" placeholder="Smith" required />
+            <span class="error-msg" id="lastNameError"></span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="email">Email Address <span class="required">*</span></label>
+          <input type="email" id="email" placeholder="jane.smith@example.com" required />
+          <span class="error-msg" id="emailError"></span>
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" placeholder="+1 555 000 0000" />
+        </div>
+        <div class="form-group">
+          <label for="course-select">Select Course <span class="required">*</span></label>
+          <select id="course-select" required>
+            <option value="">— Choose a course —</option>
+          </select>
+          <span class="error-msg" id="courseError"></span>
+        </div>
+        <div class="form-group">
+          <label for="start-date">Preferred Start Date</label>
+          <input type="date" id="start-date" />
+        </div>
+        <div class="form-group">
+          <label for="notes">Additional Notes</label>
+          <textarea id="notes" rows="3" placeholder="Any questions or requirements…"></textarea>
+        </div>
+        <button type="submit" class="btn btn--primary btn--full">Submit Enrollment</button>
+      </form>
+      <div id="enroll-success" class="success-banner hidden">
+        <span class="success-icon">✅</span>
+        <div>
+          <strong>Enrollment Submitted!</strong>
+          <p id="success-message"></p>
+        </div>
+        <button class="btn btn--outline btn--sm" onclick="enrollAnother()">Enroll in Another</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Dashboard Page -->
+  <main id="page-dashboard" class="page">
+    <div class="container page-header">
+      <h1>Enrollment Dashboard</h1>
+      <p>All student enrollments recorded in this session.</p>
+    </div>
+    <div class="container">
+      <div class="dashboard-actions">
+        <span id="enrollment-count" class="badge">0 enrollments</span>
+        <button class="btn btn--danger btn--sm" onclick="clearAllEnrollments()" id="clear-btn" style="display:none">
+          Clear All
+        </button>
+      </div>
+      <div id="enrollments-table-wrapper">
+        <table class="data-table" id="enrollments-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Course</th>
+              <th>Enrolled On</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="enrollments-body"></tbody>
+        </table>
+        <p id="no-enrollments" class="empty-state">No enrollments yet. <a href="#" onclick="showPage('enroll')">Be the first to enroll!</a></p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Toast notification -->
+  <div id="toast" class="toast hidden"></div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 Enrolla. Built with ❤️ for learners everywhere.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
